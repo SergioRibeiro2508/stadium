@@ -30,12 +30,12 @@ exports[`HomePage > renders corretly the component 1`] = `
               >
                 <label
                   class="_label_c89caa"
-                  for="name"
+                  for="admin-name"
                 >
                   Name:
                 </label>
                 <input
-                  id="name"
+                  id="admin-name"
                   name="name"
                   required=""
                 />
@@ -45,12 +45,12 @@ exports[`HomePage > renders corretly the component 1`] = `
               >
                 <label
                   class="_label_c89caa"
-                  for="password"
+                  for="admin-password"
                 >
                   Password:
                 </label>
                 <input
-                  id="password"
+                  id="admin-password"
                   name="password"
                   required=""
                   type="password"
@@ -86,12 +86,12 @@ exports[`HomePage > renders corretly the component 1`] = `
               >
                 <label
                   class="_label_c89caa"
-                  for="name"
+                  for="user-name"
                 >
                   Name:
                 </label>
                 <input
-                  id="name"
+                  id="user-name"
                   name="name"
                   required=""
                 />
@@ -101,12 +101,12 @@ exports[`HomePage > renders corretly the component 1`] = `
               >
                 <label
                   class="_label_c89caa"
-                  for="password"
+                  for="user-password"
                 >
                   Password:
                 </label>
                 <input
-                  id="password"
+                  id="user-password"
                   name="password"
                   required=""
                   type="password"

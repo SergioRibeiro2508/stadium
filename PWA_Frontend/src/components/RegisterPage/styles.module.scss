@@ -1,0 +1,31 @@
+.row {
+    border: 1px solid black;
+    padding: 10px 0;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form {
+    padding: 5px;
+}
+
+.field {
+    margin-bottom: 5px;
+
+    .label {
+        width: 100px;
+    }
+
+    .checkbox {
+        font-size: 0.9rem;
+    }
+}
+
+.error {
+    color: #dc3545;
+    margin: 5px 0 0;
+}

@@ -4,6 +4,7 @@ import styles from "./App.module.scss";
 import HomePage from "./components/HomePage";
 import AdminPage from "./components/AdminPage";
 import UserPage from "./components/UserPage";
+import RegisterPage from "./components/RegisterPage";
 import Header from "./components/Header";
 import ProtectedRoute from "./components/ProtectRoute";
 import { UsersProvider } from "./contexts/UsersProvider";
@@ -16,9 +17,13 @@ function App() {
       element: <HomePage />,
     },
     {
+      path: "/register",
+      element: <RegisterPage />,
+    },
+    {
       path: "/admin",
       element: (
-        <ProtectedRoute>
+        <ProtectedRoute allow={["admin"]}>
           <TabProvider>
             <AdminPage />
           </TabProvider>
@@ -28,10 +33,14 @@ function App() {
     {
       path: "/user",
       element: (
-        <ProtectedRoute>
+        <ProtectedRoute allow={["member", "notMember"]}>
           <UserPage />
         </ProtectedRoute>
       ),
+    },
+    {
+      path: "*",
+      element: <HomePage />,
     },
   ]);
 

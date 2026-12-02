@@ -130,7 +130,7 @@ const UsersRouter = (io) => {
       let userId = req.params.userId;
 
       //member update user.
-      Upload(req, next)
+      Upload(req)
         .then((path) =>
           Members.create({
             ...body,

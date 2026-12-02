@@ -9,7 +9,6 @@ import { getMember, createMember } from "../../../../services/api/member";
 import { apiOrigin } from "../../../../services/api/config";
 
 export const Member = ({ user, onMemberCreated }) => {
-  const photoOrigin = apiOrigin || "http://127.0.0.1:5000";
   const [showForm, setShowForm] = useState(false);
   const [imageSrc, setImageSrc] = useState(null);
   const { isLoading: isLoadingPost, addData } = usePostData(
@@ -88,7 +87,15 @@ export const Member = ({ user, onMemberCreated }) => {
                 <div className={styles.field}>
                   <label className={styles.label}>Photo:</label>
                   {member.photo && (
-                    <img alt="" src={`${photoOrigin}/${member.photo.replace(/^\/+/, "")}`} />
+                    <img
+                      alt="Foto de membro"
+                      className={styles.photo}
+                      src={
+                        member.photo.startsWith("data:")
+                          ? member.photo
+                          : `${apiOrigin}/${member.photo.replace(/^\/+/, "")}`
+                      }
+                    />
                   )}
                 </div>
               </>

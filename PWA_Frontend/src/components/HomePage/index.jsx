@@ -17,10 +17,17 @@ const HomePage = () => {
         <Col>
           <LoginForm title="User" role="user" data={dataQrCode} />
           <div className={styles.qrContainer}>
-            {showQRCode && <QrRead setDataLogin={setDataQrCode} />}
+            {showQRCode && (
+              <QrRead
+                setDataLogin={(qrData) => {
+                  setDataQrCode(qrData);
+                  setQrCode(false);
+                }}
+              />
+            )}
             {
               <button onClick={() => setQrCode(!showQRCode)}>
-                Login with Qr Code
+                {showQRCode ? "Close camera" : "Login with Qr Code"}
               </button>
             }
           </div>

@@ -1,7 +1,6 @@
 const config = require("../../config");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
-const { use } = require("bcrypt/promises");
 
 function UserService(UserModel) {
   let service = {
@@ -36,7 +35,7 @@ function UserService(UserModel) {
       expiresIn: config.expiresPassword,
     });
 
-    return { auth: true, token };
+    return { auth: true, token, role: user.role.scopes, name: user.name };
   }
 
 
@@ -89,11 +88,11 @@ function UserService(UserModel) {
   function findUser({ name, password, isQrCode }) {
     return new Promise(function (resolve, reject) {
       UserModel.findOne({ name }, function (err, user) {
-        if (err) reject(err);
+        if (err) return reject(err);
         //object of all users
 
         if (!user) {
-          reject("This data is wrong");
+          return reject("This data is wrong");
         }
         resolve(user);
       });

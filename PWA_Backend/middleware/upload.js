@@ -1,21 +1,13 @@
-const fs = require('fs');
-const path = require('path');
+// A foto é guardada na própria base de dados como data URL (base64).
+// O disco do Render não é permanente, por isso ficheiros em images/ perdiam-se a cada deploy.
+module.exports = async (req) => {
+  const imgdata = req.body && req.body.base64image;
 
-module.exports = async (req, next) => {
-  try {
-    // to declare some path to store your converted image
-    const image = 'images/' + Date.now() + ".png";
-    const pathFile = path.join(__dirname, '/../' + image);
-    const imgdata = req.body.base64image;
-
-    // to convert base64 format into random filename
-    const base64Data = imgdata.replace(/^data:([A-Za-z-+/]+);base64,/, "");
-
-    fs.writeFileSync(pathFile, base64Data, { encoding: "base64" });
-
-    return image;
-  } catch (e) {
-    console.log(e);
-    next(e);
+  if (!imgdata || typeof imgdata !== "string") {
+    throw new Error("Sem foto");
   }
+
+  return imgdata.startsWith("data:")
+    ? imgdata
+    : `data:image/jpeg;base64,${imgdata}`;
 };

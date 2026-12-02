@@ -28,7 +28,7 @@ exports[`Header > renders corretly the component 1`] = `
       </a>
       <a
         class="navbar-brand"
-        href="/"
+        href="/register"
       >
         Register
       </a>
