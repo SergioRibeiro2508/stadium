@@ -13,10 +13,17 @@ const app = express();
 // Render está atrás de um proxy HTTPS (necessário para cookies Secure)
 app.set("trust proxy", 1);
 
+// Aceita vários URLs separados por vírgula e ignora espaços e "/" no fim
 const allowedOrigins = [
   process.env.FRONTEND_URL,
   process.env.NODE_ENV !== "production" ? process.env.LOCAL_FRONTEND_URL : null,
-].filter(Boolean);
+]
+  .filter(Boolean)
+  .flatMap((v) => v.split(","))
+  .map((v) => v.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+console.log("CORS origins:", allowedOrigins);
 
 app.use(cors({ origin: allowedOrigins, credentials: true }));
 
